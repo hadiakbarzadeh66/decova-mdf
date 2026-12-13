@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183b35">
+<title>DECOVA | ماشین‌حساب MDF</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#183b35;--gold:#c69b55;--bg:#f4f2ed;--card:#fff;--muted:#6b7280;--line:#e7e4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:#202622}
+header{background:var(--green);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+.brand{font-size:12px;letter-spacing:2px;color:#e5c58e;font-weight:bold}.title{font-size:23px;font-weight:bold;margin-top:8px}.sub{font-size:12px;color:#d5dfda;margin-top:7px}
+main{max-width:620px;margin:16px auto;padding:0 13px 35px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px;box-shadow:0 4px 14px #1b33220a}
+h2{font-size:16px;margin:0 0 14px;color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:12px;color:#59635d}input,select{width:100%;padding:12px 10px;border:1px solid #d9ded9;border-radius:10px;background:#fff;font:14px Tahoma;min-width:0}
+button{border:0;border-radius:11px;padding:12px 15px;font: bold 13px Tahoma;cursor:pointer}
+.primary{background:var(--green);color:#fff;width:100%;margin-top:12px}.secondary{background:#e9eee9;color:var(--green)}.danger{background:#fff0ed;color:#a33}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f3f6f2;border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;color:var(--green);font-size:18px;margin-top:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row b{font-size:13px}.row small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.price{font-weight:bold;color:var(--green);white-space:nowrap;font-size:13px}
+.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}.toolbar h2{margin:0}
+footer{text-align:center;color:#8a918b;font-size:10px;padding:8px}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="brand">DECOVA</div><div class="title">ماشین‌حساب MDF</div><div class="sub">محاسبه سریع قیمت قطعات بر اساس مساحت ورق</div></header>
+<main>
+<section class="card">
+<h2>۱. مشخصات ورق MDF</h2>
+<div class="grid">
+<div class="field"><label for="sheetL">طول ورق (سانتی‌متر)</label><input id="sheetL" type="number" value="366" min="1"></div>
+<div class="field"><label for="sheetW">عرض ورق (سانتی‌متر)</label><input id="sheetW" type="number" value="183" min="1"></div>
+<div class="field"><label for="thickness">ضخامت (میلی‌متر)</label><input id="thickness" type="number" value="16" min="1"></div>
+<div class="field"><label for="sheetPrice">قیمت ورق (تومان)</label><input id="sheetPrice" type="number" value="21000000" min="0"></div>
+<div class="field full"><label for="sheetName">نام ورق / رنگ (اختیاری)</label><input id="sheetName" type="text" placeholder="مثلاً سفید صابونی ۱۶ میل"></div>
+</div>
+<div class="note" id="unitRate">قیمت هر سانتی‌متر مربع: —</div>
+<button class="secondary" id="saveSheet" style="width:100%;margin-top:9px">ذخیره این مشخصات ورق</button>
+<div class="field" style="margin-top:10px"><label for="savedSheets">ورق‌های ذخیره‌شده</label><select id="savedSheets"><option value="">انتخاب ورق ذخیره‌شده…</option></select></div>
+</section>
+
+<section class="card">
+<h2>۲. افزودن قطعه</h2>
+<div class="grid">
+<div class="field"><label for="pieceL">طول قطعه (سانتی‌متر)</label><input id="pieceL" type="number" min="0.1" step="0.1" placeholder="مثلاً ۱۱۰"></div>
+<div class="field"><label for="pieceW">عرض قطعه (سانتی‌متر)</label><input id="pieceW" type="number" min="0.1" step="0.1" placeholder="مثلاً ۱۲۰"></div>
+<div class="field"><label for="qty">تعداد</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label for="pieceName">شرح قطعه (اختیاری)</label><input id="pieceName" type="text" placeholder="مثلاً بدنه کشو"></div>
+</div>
+<button class="primary" id="addPiece">محاسبه و افزودن قطعه</button>
+<div class="note">قیمت به‌صورت تناسب مساحت محاسبه می‌شود؛ جهت قطعه در ورق و امکان واقعی برش در این محاسبه لحاظ نمی‌شود.</div>
+</section>
+
+<section class="card">
+<div class="toolbar"><h2>۳. نتیجه محاسبات</h2><button class="danger" id="clearPieces">پاک‌کردن فهرست</button></div>
+<div class="stats">
+<div class="stat"><small>جمع قیمت قطعات</small><strong id="totalPrice">۰ تومان</strong></div>
+<div class="stat"><small>درصد مصرف سطح ورق</small><strong id="totalPercent">۰٪</strong></div>
+<div class="stat"><small>مساحت کل قطعات</small><strong id="totalArea">۰ cm²</strong></div>
+<div class="stat"><small>معادل تعداد ورق</small><strong id="sheetUse">۰</strong></div>
+</div>
+<div id="pieces"><div class="note">هنوز قطعه‌ای اضافه نشده است.</div></div>
+</section>
+<footer>DECOVA · محاسبه بر اساس مساحت خالص، بدون پرت، نوار و هزینه برش</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('fa-IR');
+const read=id=>Number($(id).value)||0;
+let pieces=[];
+function areaSheet(){return read('sheetL')*read('sheetW')}
+function unit(){return areaSheet()>0?read('sheetPrice')/areaSheet():0}
+function refreshRate(){$('unitRate').textContent='قیمت هر سانتی‌متر مربع: '+fmt(unit())+' تومان';}
+function render(){
+ const a=areaSheet(), rate=unit(), totalArea=pieces.reduce((s,p)=>s+p.l*p.w*p.q,0), total=pieces.reduce((s,p)=>s+p.cost,0);
+ $('totalPrice').textContent=fmt(total)+' تومان';$('totalPercent').textContent=(a?((totalArea/a)*100).toLocaleString('fa-IR',{maximumFractionDigits:2}):'۰')+'٪';
+ $('totalArea').textContent=fmt(totalArea)+' cm²';$('sheetUse').textContent=(a?(totalArea/a).toLocaleString('fa-IR',{maximumFractionDigits:3}):'۰');
+ $('pieces').innerHTML=pieces.length?pieces.map((p,i)=>`<div class="row"><div><b>${p.name||'قطعه '+(i+1)} · ${p.l}×${p.w} · تعداد ${p.q}</b><small>مساحت: ${fmt(p.l*p.w*p.q)} سانتی‌متر مربع</small></div><div style="text-align:left"><div class="price">${fmt(p.cost)} تومان</div><button class="danger" style="padding:6px 9px;margin-top:6px" onclick="removePiece(${i})">حذف</button></div></div>`).join(''):'<div class="note">هنوز قطعه‌ای اضافه نشده است.</div>';
+}
+window.removePiece=i=>{pieces.splice(i,1);render()};
+$('addPiece').onclick=()=>{let l=read('pieceL'),w=read('pieceW'),q=Math.floor(read('qty')),r=unit();if(l<=0||w<=0||q<=0||r<=0){alert('ابعاد قطعه، تعداد و قیمت ورق را درست وارد کنید.');return;}pieces.push({l,w,q,name:$('pieceName').value.trim(),cost:l*w*q*r});$('pieceL').value='';$('pieceW').value='';$('qty').value=1;$('pieceName').value='';render();};
+$('clearPieces').onclick=()=>{if(confirm('همه قطعات پاک شوند؟')){pieces=[];render();}};
+['sheetL','sheetW','sheetPrice'].forEach(id=>$(id).addEventListener('input',()=>{refreshRate();render()}));
+function getSaved(){try{return JSON.parse(localStorage.getItem('decovaSheets')||'[]')}catch(e){return []}}
+function saveList(){localStorage.setItem('decovaSheets',JSON.stringify(getSaved()))}
+function fillSaved(){let list=getSaved();$('savedSheets').innerHTML='<option value="">انتخاب ورق ذخیره‌شده…</option>'+list.map((x,i)=>`<option value="${i}">${x.name||'ورق بدون نام'} — ${fmt(x.price)} تومان</option>`).join('')}
+$('saveSheet').onclick=()=>{let item={name:$('sheetName').value.trim()||`${read('sheetL')}×${read('sheetW')}، ${read('thickness')} میل`,l:read('sheetL'),w:read('sheetW'),t:read('thickness'),price:read('sheetPrice')};if(!item.l||!item.w||!item.price){alert('ابعاد و قیمت ورق را وارد کنید.');return;}let list=getSaved();list.push(item);localStorage.setItem('decovaSheets',JSON.stringify(list));fillSaved();alert('مشخصات ورق ذخیره شد.');};
+$('savedSheets').onchange=()=>{let i=$('savedSheets').value;if(i==='')return;let x=getSaved()[Number(i)];$('sheetL').value=x.l;$('sheetW').value=x.w;$('thickness').value=x.t;$('sheetPrice').value=x.price;$('sheetName').value=x.name;refreshRate();render();};
+refreshRate();fillSaved();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

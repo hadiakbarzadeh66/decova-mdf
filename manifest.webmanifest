@@ -1,0 +1,11 @@
+{
+  "name": "DECOVA MDF Calculator",
+  "short_name": "DECOVA MDF",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ed",
+  "theme_color": "#183b35",
+  "icons": []
+}
